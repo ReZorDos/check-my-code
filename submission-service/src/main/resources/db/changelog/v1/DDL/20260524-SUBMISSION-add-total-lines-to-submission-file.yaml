@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20260524-submission-add-total-lines-to-submission-file
+      author: rezordoc
+      changes:
+        - addColumn:
+            tableName: submission_file
+            columns:
+              - column:
+                  name: total_lines
+                  type: INTEGER

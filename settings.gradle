@@ -1,0 +1,19 @@
+rootProject.name = 'Checkmycode'
+
+include 'security-starter'
+
+include 'common-library'
+
+include 'common-starter'
+
+include 'eureka-server'
+
+include 'api-gateway'
+
+include 'task-service'
+
+include 'review-service'
+
+include 'submission-service'
+
+include 'notification-service'

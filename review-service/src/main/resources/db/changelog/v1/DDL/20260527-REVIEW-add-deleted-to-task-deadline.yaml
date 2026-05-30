@@ -1,0 +1,22 @@
+databaseChangeLog:
+
+  - changeSet:
+      id: add-deleted-to-task-deadline-review
+      author: rezordoc
+      preconditions:
+        - onFail: MARK_RAN
+        - not:
+            - columnExists:
+                tableName: task_deadline
+                columnName: deleted
+      changes:
+        - addColumn:
+            tableName: task_deadline
+            columns:
+              - column:
+                  name: deleted
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+                  remarks: "Флаг мягкого удаления задачи"
+                  constraints:
+                    nullable: false

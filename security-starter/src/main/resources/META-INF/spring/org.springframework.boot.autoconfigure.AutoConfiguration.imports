@@ -1,0 +1,2 @@
+com.technokratos.agona.config.KeycloakSecurityConfig
+com.technokratos.agona.autoconfigure.SecurityStarterAutoConfiguration

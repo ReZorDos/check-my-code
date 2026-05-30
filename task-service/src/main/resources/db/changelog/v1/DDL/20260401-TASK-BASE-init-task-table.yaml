@@ -1,0 +1,209 @@
+databaseChangeLog:
+
+  - changeSet:
+      id: create-task-table
+      author: rezordoc
+      preconditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: task
+      changes:
+        - createTable:
+            tableName: task
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  defaultValueComputed: "gen_random_uuid()"
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_task
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: true
+              - column:
+                  name: title
+                  type: VARCHAR(255)
+                  remarks: "Название задачи"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: TEXT
+                  remarks: "Описание задачи"
+                  constraints:
+                    nullable: true
+              - column:
+                  name: starter_code
+                  type: TEXT
+                  remarks: "Начальный код для задачи"
+                  constraints:
+                    nullable: true
+              - column:
+                  name: deadline
+                  type: TIMESTAMP
+                  remarks: "Дедлайн сдачи задачи"
+                  constraints:
+                    nullable: true
+              - column:
+                  name: review_deadline
+                  type: TIMESTAMP
+                  remarks: "Дедлайн проверки задачи"
+                  constraints:
+                    nullable: true
+              - column:
+                  name: max_score
+                  type: INT
+                  remarks: "Максимальный балл за задачу"
+                  constraints:
+                    nullable: true
+              - column:
+                  name: processed
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+                  remarks: "Флаг обработки задачи"
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: create-task-indexes
+      author: rezordoc
+      preconditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_task_created_at
+                tableName: task
+      changes:
+        - createIndex:
+            tableName: task
+            indexName: idx_task_created_at
+            columns:
+              - column:
+                  name: created_at
+        - createIndex:
+            tableName: task
+            indexName: idx_task_deadline
+            columns:
+              - column:
+                  name: deadline
+        - createIndex:
+            tableName: task
+            indexName: idx_task_review_deadline
+            columns:
+              - column:
+                  name: review_deadline
+
+  # ==================== TABLE: outbox_task ====================
+
+  - changeSet:
+      id: create-outbox-task-table
+      author: rezordoc
+      preconditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: outbox_task
+      changes:
+        - createTable:
+            tableName: outbox_task
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  defaultValueComputed: "gen_random_uuid()"
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_outbox_task
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: true
+              - column:
+                  name: task_id
+                  type: UUID
+                  remarks: "ID задачи"
+                  constraints:
+                    nullable: true
+              - column:
+                  name: deadline
+                  type: TIMESTAMP
+                  remarks: "Дедлайн сдачи задачи"
+                  constraints:
+                    nullable: true
+              - column:
+                  name: review_deadline
+                  type: TIMESTAMP
+                  remarks: "Дедлайн проверки задачи"
+                  constraints:
+                    nullable: true
+              - column:
+                  name: max_score
+                  type: INT
+                  remarks: "Максимальный балл за задачу"
+                  constraints:
+                    nullable: true
+              - column:
+                  name: sent
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+                  remarks: "Флаг отправки события"
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: create-outbox-task-indexes
+      author: rezordoc
+      preconditions:
+        - onFail: MARK_RAN
+        - not:
+            - indexExists:
+                indexName: idx_outbox_task_sent
+                tableName: outbox_task
+      changes:
+        - createIndex:
+            tableName: outbox_task
+            indexName: idx_outbox_task_sent
+            columns:
+              - column:
+                  name: sent
+        - createIndex:
+            tableName: outbox_task
+            indexName: idx_outbox_task_task_id
+            columns:
+              - column:
+                  name: task_id
+        - createIndex:
+            tableName: outbox_task
+            indexName: idx_outbox_task_deadline
+            columns:
+              - column:
+                  name: deadline
+        - createIndex:
+            tableName: outbox_task
+            indexName: idx_outbox_task_review_deadline
+            columns:
+              - column:
+                  name: review_deadline
+        - createIndex:
+            tableName: outbox_task
+            indexName: idx_outbox_task_created_at
+            columns:
+              - column:
+                  name: created_at

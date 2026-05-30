@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - changeSet:
+      id: drop_deadline_review_from_review_assignment
+      author: technokratos
+      changes:
+        - dropColumn:
+            tableName: review_assignment
+            columnName: deadline_review

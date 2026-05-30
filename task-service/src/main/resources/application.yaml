@@ -1,0 +1,67 @@
+server:
+  port: 8081
+
+logging:
+  aop:
+    repository-enabled: true
+
+spring:
+  application:
+    name: task-service
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI:http://localhost:8180/realms/peer-review}
+          jwk-set-uri: ${SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI:http://localhost:8180/realms/peer-review/protocol/openid-connect/certs}
+    starter:
+      permit-all:
+        - /actuator/health
+        - /actuator/info
+        - /v3/api-docs/**
+        - /swagger-ui/**
+
+  datasource:
+    url: ${TASK_DATASOURCE_URL:jdbc:postgresql://localhost:5433/taskdb}
+    username: ${TASK_DATASOURCE_USERNAME}
+    password: ${TASK_DATASOURCE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 300000
+      connection-timeout: 20000
+      max-lifetime: 1200000
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  liquibase:
+    change-log: classpath:db/changelog/database-changelog-master.yaml
+    enabled: true
+    drop-first: false
+
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9094}
+    topic:
+      task-expired-events: task-expired-events
+      task-created-events: task-created-events
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVERURL_DEFAULTZONE:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true

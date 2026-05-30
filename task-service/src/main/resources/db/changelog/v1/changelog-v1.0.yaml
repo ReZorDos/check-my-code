@@ -1,0 +1,5 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/v1/DDL/20260401-TASK-BASE-init-task-table.yaml
+  - include:
+      file: db/changelog/v1/DDL/20260527-TASK-add-deleted-to-task.yaml

@@ -1,0 +1,13 @@
+<included>
+
+    <appender name="AOP_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} %highlight(%-5level) [%X{serviceName}] [%X{requestId:-no-req}] [%X{userId:-anon}] %cyan(%-40.40logger{36}) : %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <logger name="com.technokratos.agona.aspect.ControllerLoggingAspect" level="INFO"  additivity="false"><appender-ref ref="AOP_CONSOLE"/></logger>
+    <logger name="com.technokratos.agona.aspect.ServiceLoggingAspect"    level="DEBUG" additivity="false"><appender-ref ref="AOP_CONSOLE"/></logger>
+    <logger name="com.technokratos.agona.aspect.KafkaLoggingAspect"      level="INFO"  additivity="false"><appender-ref ref="AOP_CONSOLE"/></logger>
+
+</included>

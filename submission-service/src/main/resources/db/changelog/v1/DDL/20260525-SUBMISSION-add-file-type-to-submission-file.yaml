@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20260525-SUBMISSION-add-file-type-to-submission-file
+      author: ReZorDoc
+      changes:
+        - addColumn:
+            tableName: submission_file
+            columns:
+              - column:
+                  name: file_type
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: true

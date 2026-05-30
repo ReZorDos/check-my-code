@@ -1,0 +1,140 @@
+server:
+  port: 8086
+
+spring:
+  application:
+    name: api-gateway
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI:http://localhost:8180/realms/peer-review}
+          jwk-set-uri: ${SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI:http://localhost:8180/realms/peer-review/protocol/openid-connect/certs}
+      client:
+        provider:
+          keycloak:
+            authorization-uri: ${KEYCLOAK_AUTHORIZATION_URI:http://localhost:8180/realms/peer-review/protocol/openid-connect/auth}
+            token-uri: ${KEYCLOAK_TOKEN_URI:http://localhost:8180/realms/peer-review/protocol/openid-connect/token}
+            user-info-uri: ${KEYCLOAK_USER_INFO_URI:http://localhost:8180/realms/peer-review/protocol/openid-connect/userinfo}
+            jwk-set-uri: ${SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI:http://localhost:8180/realms/peer-review/protocol/openid-connect/certs}
+            user-name-attribute: preferred_username
+        registration:
+          keycloak:
+            provider: keycloak
+            client-id: api-gateway-client
+            client-secret: ${KEYCLOAK_CLIENT_SECRET}
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope:
+              - openid
+              - profile
+              - email
+    permit-all:
+      - /actuator/health
+      - /actuator/info
+      - /login/**
+      - /swagger-ui.html
+      - /swagger-ui/**
+      - /v3/api-docs/**
+      - /webjars/**
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+  session:
+    store-type: redis
+    timeout: 30m
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          default-filters:
+            - TokenRelay
+            - SaveSession
+            - RemoveRequestHeader=Cookie
+          routes:
+            - id: task-service-route
+              uri: lb://task-service
+              predicates:
+                - Path=/api/v1/tasks/**
+              filters:
+                - AddRequestHeader=X-Gateway, GatewayActive
+
+            - id: review-service-route
+              uri: lb://review-service
+              predicates:
+                - Path=/api/v1/reviews/**
+              filters:
+                - AddRequestHeader=X-Gateway, GatewayActive
+
+            - id: submission-service-route
+              uri: lb://submission-service
+              predicates:
+                - Path=/api/v1/submissions/**
+              filters:
+                - AddRequestHeader=X-Gateway, GatewayActive
+
+            - id: notification-service-route
+              uri: lb://notification-service
+              predicates:
+                - Path=/api/v1/notifications/**
+              filters:
+                - AddRequestHeader=X-Gateway, GatewayActive
+
+            - id: review-service-api-docs
+              uri: lb://review-service
+              predicates:
+                - Path=/v3/api-docs/review-service
+              filters:
+                - RewritePath=/v3/api-docs/review-service, /v3/api-docs
+
+            - id: submission-service-api-docs
+              uri: lb://submission-service
+              predicates:
+                - Path=/v3/api-docs/submission-service
+              filters:
+                - RewritePath=/v3/api-docs/submission-service, /v3/api-docs
+
+            - id: task-service-api-docs
+              uri: lb://task-service
+              predicates:
+                - Path=/v3/api-docs/task-service
+              filters:
+                - RewritePath=/v3/api-docs/task-service, /v3/api-docs
+
+            - id: notification-service-api-docs
+              uri: lb://notification-service
+              predicates:
+                - Path=/v3/api-docs/notification-service
+              filters:
+                - RewritePath=/v3/api-docs/notification-service, /v3/api-docs
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    urls:
+      - name: review-service
+        url: /v3/api-docs/review-service
+      - name: submission-service
+        url: /v3/api-docs/submission-service
+      - name: task-service
+        url: /v3/api-docs/task-service
+      - name: notification-service
+        url: /v3/api-docs/notification-service
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVERURL_DEFAULTZONE:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+
+logging:
+  level:
+    org.springframework.security: DEBUG
