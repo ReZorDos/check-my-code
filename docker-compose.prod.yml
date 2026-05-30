@@ -1,0 +1,24 @@
+services:
+  eureka-server:
+    image: ${REGISTRY}/eureka-server:latest
+    build: !reset null
+
+  api-gateway:
+    image: ${REGISTRY}/api-gateway:latest
+    build: !reset null
+
+  task-service:
+    image: ${REGISTRY}/task-service:latest
+    build: !reset null
+
+  review-service:
+    image: ${REGISTRY}/review-service:latest
+    build: !reset null
+
+  submission-service:
+    image: ${REGISTRY}/submission-service:latest
+    build: !reset null
+
+  notification-service:
+    image: ${REGISTRY}/notification-service:latest
+    build: !reset null

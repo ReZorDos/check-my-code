@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20260520-submission-alter-final-score-to-integer
+      author: rezordoc
+      changes:
+        - modifyDataType:
+            tableName: submission
+            columnName: final_score
+            newDataType: INTEGER

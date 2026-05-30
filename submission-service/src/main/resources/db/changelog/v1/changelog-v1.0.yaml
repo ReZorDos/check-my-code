@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/v1/DDL/20260416-SUBMISSION-BASE-init-submission-table.yaml
+  - include:
+      file: db/changelog/v1/DDL/20260517-SUBMISSION-task-deadline-table.yaml
+  - include:
+      file: db/changelog/v1/DDL/20260520-SUBMISSION-add-max-score-to-task-deadline.yaml
+  - include:
+      file: db/changelog/v1/DDL/20260520-SUBMISSION-alter-final-score-to-integer.yaml
+  - include:
+      file: db/changelog/v1/DDL/20260524-SUBMISSION-add-total-lines-to-submission-file.yaml
+  - include:
+      file: db/changelog/v1/DDL/20260524-SUBMISSION-final-score-default-zero.yaml
+  - include:
+      file: db/changelog/v1/DDL/20260525-SUBMISSION-add-file-type-to-submission-file.yaml
+  - include:
+      file: db/changelog/v1/DDL/20260527-SUBMISSION-add-deleted-to-task-deadline.yaml

@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20260522-review-add-parent-comment-to-review-comment
+      author: rezordoc
+      changes:
+        - addColumn:
+            tableName: review_comment
+            columns:
+              - column:
+                  name: parent_comment_id
+                  type: UUID
+                  constraints:
+                    nullable: true
+                    foreignKeyName: fk_review_comment_parent
+                    references: review_comment(id)

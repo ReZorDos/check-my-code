@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20260524-submission-final-score-default-zero
+      author: rezordoc
+      changes:
+        - sql:
+            sql: UPDATE submission SET final_score = 0 WHERE final_score IS NULL
+        - addDefaultValue:
+            tableName: submission
+            columnName: final_score
+            defaultValueNumeric: 0
+        - addNotNullConstraint:
+            tableName: submission
+            columnName: final_score
+            defaultNullValue: 0

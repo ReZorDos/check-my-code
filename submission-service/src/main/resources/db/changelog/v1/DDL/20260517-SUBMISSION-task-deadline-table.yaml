@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20260517-submission-task-deadline-table
+      author: rezordoc
+      changes:
+        - createTable:
+            tableName: task_deadline
+            remarks: "Локальная копия дедлайнов задач из task-service"
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  defaultValueComputed: gen_random_uuid()
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: task_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: deadline
+                  type: TIMESTAMP
+              - column:
+                  name: review_deadline
+                  type: TIMESTAMP
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP

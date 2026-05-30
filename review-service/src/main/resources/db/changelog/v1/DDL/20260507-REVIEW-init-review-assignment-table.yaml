@@ -1,0 +1,111 @@
+databaseChangeLog:
+  - changeSet:
+      id: create_review_assignment_and_comment_tables
+      author: technokratos
+      changes:
+        - createTable:
+            tableName: review_assignment
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+              - column:
+                  name: task_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: reviewer_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: submission_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: author_id
+                  type: UUID
+                  remarks: "ID автора работы"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: VARCHAR(50)
+                  remarks: "Статус назначения"
+              - column:
+                  name: round
+                  type: INT
+                  remarks: "Номер раунда ревью"
+              - column:
+                  name: deadline_review
+                  type: TIMESTAMP
+                  remarks: "Дедлайн ревью"
+                  constraints:
+                    nullable: false
+        - createTable:
+            tableName: review_comment
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+              - column:
+                  name: file_path
+                  type: VARCHAR(255)
+                  remarks: "Путь к файлу в репозитории"
+              - column:
+                  name: start_line
+                  type: INT
+                  remarks: "Начальная строка фрагмента кода"
+              - column:
+                  name: end_line
+                  type: INT
+                  remarks: "Конечная строка фрагмента кода"
+              - column:
+                  name: content
+                  type: TEXT
+                  remarks: "Текст комментария"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: round
+                  type: INT
+                  remarks: "Номер раунда ревью"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: review_assignment_id
+                  type: UUID
+                  remarks: "ID назначения на ревью"
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            constraintName: fk_review_comment_review_assignment
+            baseTableName: review_comment
+            baseColumnNames: review_assignment_id
+            referencedTableName: review_assignment
+            referencedColumnNames: id
+            onDelete: CASCADE

@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20260520-review-add-max-score-to-task-deadline
+      author: rezordoc
+      changes:
+        - addColumn:
+            tableName: task_deadline
+            columns:
+              - column:
+                  name: max_score
+                  type: INTEGER

@@ -1,0 +1,123 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: rezordoc
+      changes:
+        - createTable:
+            tableName: submission
+            remarks: "Сданные работы"
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  defaultValueComputed: gen_random_uuid()
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: task_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: student_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: version
+                  type: INTEGER
+                  defaultValue: 1
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: final_score
+                  type: DECIMAL(5,2)
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+
+        - createTable:
+            tableName: submission_file
+            remarks: "Список файлов"
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  defaultValueComputed: gen_random_uuid()
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: submission_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: minio_object_key
+                  type: VARCHAR(500)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: file_path
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: file_size
+                  type: BIGINT
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+
+        - addForeignKeyConstraint:
+            baseTableName: submission_file
+            baseColumnNames: submission_id
+            referencedTableName: submission
+            referencedColumnNames: id
+            constraintName: fk_submission_files_submission
+
+        - createIndex:
+            indexName: idx_submissions_task_id
+            tableName: submission
+            columns:
+              - column:
+                  name: task_id
+
+        - createIndex:
+            indexName: idx_submissions_student_id
+            tableName: submission
+            columns:
+              - column:
+                  name: student_id
+
+        - createIndex:
+            indexName: idx_submissions_task_student
+            tableName: submission
+            columns:
+              - column:
+                  name: task_id
+              - column:
+                  name: student_id
+
+        - createIndex:
+            indexName: idx_submission_files_submission_id
+            tableName: submission_file
+            columns:
+              - column:
+                  name: submission_id
